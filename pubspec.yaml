@@ -43,6 +43,9 @@ dependencies:
   # Sharing
   share_plus: ^10.1.4
 
+  # Charts
+  fl_chart: ^0.70.2
+
 
 
 

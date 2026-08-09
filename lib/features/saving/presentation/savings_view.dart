@@ -1,15 +1,15 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:klip/core/services/savings_service.dart';
 import 'package:klip/core/stellar/stellar_provider.dart';
 import 'package:klip/gen/assets.gen.dart';
 import 'package:klip/gen/colors.gen.dart';
 import 'package:klip/shared/style/text_style.dart';
 import 'package:klip/shared/widget/klip_app_bar.dart';
 import 'package:klip/shared/widget/liquid_glass_texture.dart';
-
-import 'package:klip/core/services/savings_service.dart';
 
 class SavingsView extends ConsumerWidget {
   const SavingsView({super.key});
@@ -70,10 +70,42 @@ class SavingsView extends ConsumerWidget {
                       ),
                     ),
 
-                    // ~ Saving CHart
-                    Center(
-                      child: SizedBox(width: 171.w, height: 171.h),
-                      
+                    // ~ Saving Chart
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 150.h,
+                        child: LineChart(
+                          LineChartData(
+                            gridData: const FlGridData(show: false),
+                            titlesData: const FlTitlesData(show: false),
+                            borderData: FlBorderData(show: false),
+                            lineBarsData: [
+                              LineChartBarData(
+                                spots: const [
+                                  FlSpot(0, 5),
+                                  FlSpot(1, 15),
+                                  FlSpot(2, 12),
+                                  FlSpot(3, 28),
+                                  FlSpot(4, 45),
+                                  FlSpot(5, 60),
+                                  FlSpot(6, 85),
+                                ],
+                                isCurved: true,
+                                color: ColorName.checkLinear2,
+                                barWidth: 3,
+                                isStrokeCapRound: true,
+                                dotData: const FlDotData(show: false),
+                                belowBarData: BarAreaData(
+                                  show: true,
+                                  color: ColorName.checkLinear2.withValues(alpha: 0.25),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
 
                     SizedBox(height: 10.h),
