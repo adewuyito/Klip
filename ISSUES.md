@@ -88,7 +88,7 @@ Foundation: create/load keypair on launch, persist onboarding flag, display real
 
 | # | Commit | File(s) | Notes |
 |---|--------|---------|-------|
-| 6.1 | `feat: generate and persist savings keypair` | new `savings_service.dart` | Separate key under `stellar_savings_secret_key`; created on first open alongside main keypair |
+| 6.1 | `feat: generate and persist savings keypair` | new `savings_service.dart` | ✅ done — `SavingsService`, `savingsKeypairProvider` |
 | 6.2 | `feat: display savings wallet address on SavingsView` | `savings_view.dart` | Replace hardcoded address with savings keypair public key |
 | 6.3 | `feat: live savings balance` | `savings_view.dart` + provider | `FutureProvider` for savings account balances |
 | 6.4 | `feat: wire Withdraw to Main Wallet button` | `savings_view.dart` | Transfer from savings keypair back to main keypair via `StellarService.sendPayment` |
