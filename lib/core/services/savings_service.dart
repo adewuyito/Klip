@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:klip/core/stellar/stellar_provider.dart';
 import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart';
 
 /// Service responsible for managing the isolated savings keypair.
@@ -59,3 +60,25 @@ final savingsKeypairProvider =
     AsyncNotifierProvider<SavingsKeypairNotifier, KeyPair>(
   SavingsKeypairNotifier.new,
 );
+
+/// Fetches XLM balance for the active savings account.
+final savingsXlmBalanceProvider = FutureProvider<String?>((ref) async {
+  final savingsKeypairAsync = ref.watch(savingsKeypairProvider);
+  return savingsKeypairAsync.when(
+    data: (keypair) async {
+      try {
+        final service = ref.read(stellarServiceProvider);
+        final balances = await service.getBalances(keypair.accountId);
+        final native = balances.firstWhere(
+          (b) => b.assetType == 'native',
+          orElse: () => throw StateError('No native balance'),
+        );
+        return native.balance;
+      } catch (_) {
+        return null; // Account unfunded or error
+      }
+    },
+    loading: () => null,
+    error: (_, __) => null,
+  );
+});

@@ -26,6 +26,13 @@ class SavingsView extends ConsumerWidget {
       error: (_, __) => 'Error',
     );
 
+    final savingsBalanceAsync = ref.watch(savingsXlmBalanceProvider);
+    final balanceText = savingsBalanceAsync.when(
+      data: (bal) => bal != null ? '$bal XLM' : '0 XLM (Unfunded)',
+      loading: () => 'Loading...',
+      error: (_, __) => '0 XLM',
+    );
+
     return Scaffold(
       appBar: klipsAppBar(),
       body: Padding(
@@ -73,7 +80,6 @@ class SavingsView extends ConsumerWidget {
                     // ~ Saving CHart
                     Center(
                       child: SizedBox(width: 171.w, height: 171.h),
-                      
                     ),
 
                     SizedBox(height: 10.h),
@@ -100,8 +106,8 @@ class SavingsView extends ConsumerWidget {
 
                     SizedBox(height: 28.h),
 
-                    tag("Total Amount Locked", Color(0xFF551BF9)),
-                    tag("Total amount Saved ", ColorName.checkLinear2),
+                    tag("Total Amount Locked: 0 XLM", const Color(0xFF551BF9)),
+                    tag("Total Amount Saved: $balanceText", ColorName.checkLinear2),
                   ],
                 ),
               ),
