@@ -9,13 +9,15 @@ import 'package:klip/shared/style/text_style.dart';
 import 'package:klip/shared/widget/klip_app_bar.dart';
 import 'package:klip/shared/widget/liquid_glass_texture.dart';
 
+import 'package:klip/core/services/savings_service.dart';
+
 class SavingsView extends ConsumerWidget {
   const SavingsView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final keypairAsync = ref.watch(walletKeypairProvider);
-    final address = keypairAsync.when(
+    final savingsKeypairAsync = ref.watch(savingsKeypairProvider);
+    final address = savingsKeypairAsync.when(
       data: (kp) {
         final id = kp.accountId;
         return '${id.substring(0, 6)}...${id.substring(id.length - 6)}';
@@ -46,12 +48,12 @@ class SavingsView extends ConsumerWidget {
                     // ~ Wallet address
                     GestureDetector(
                       onTap: () {
-                        final full = keypairAsync.value?.accountId;
+                        final full = savingsKeypairAsync.value?.accountId;
                         if (full != null) {
                           Clipboard.setData(ClipboardData(text: full));
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Address copied'),
+                              content: Text('Savings address copied'),
                               duration: Duration(seconds: 2),
                             ),
                           );
