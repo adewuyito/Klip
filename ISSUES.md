@@ -93,7 +93,7 @@ Foundation: create/load keypair on launch, persist onboarding flag, display real
 | 6.3 | `feat: live savings balance` | `savings_view.dart` + provider | `FutureProvider` for savings account balances |
 | 6.4 | `feat: wire Withdraw to Main Wallet button` | `savings_view.dart` | ✅ done — withdrawal dialog executing `sendPaymentFromKeyPair` to main wallet |
 | 6.5 | `feat: savings chart with fl_chart` | `savings_view.dart` + `pubspec.yaml` | ✅ done — `fl_chart` LineChart rendering savings trend area chart |
-| 6.6 | `feat: funding rule — auto-save X% after each outgoing payment` | new `funding_rule_service.dart` | Intercept `sendPayment` result; compute percentage; auto-transfer to savings wallet |
+| 6.6 | `feat: funding rule — auto-save X% after each outgoing payment` | new `funding_rule_service.dart` | ✅ done — `FundingRuleService` auto-saves percentage after each payment |
 
 ---
 
