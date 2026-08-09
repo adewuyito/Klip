@@ -91,7 +91,7 @@ Foundation: create/load keypair on launch, persist onboarding flag, display real
 | 6.1 | `feat: generate and persist savings keypair` | new `savings_service.dart` | ✅ done — `SavingsService`, `savingsKeypairProvider` |
 | 6.2 | `feat: display savings wallet address on SavingsView` | `savings_view.dart` | ✅ done — truncated savings public key (`first6...last6`), tap to copy |
 | 6.3 | `feat: live savings balance` | `savings_view.dart` + provider | `FutureProvider` for savings account balances |
-| 6.4 | `feat: wire Withdraw to Main Wallet button` | `savings_view.dart` | Transfer from savings keypair back to main keypair via `StellarService.sendPayment` |
+| 6.4 | `feat: wire Withdraw to Main Wallet button` | `savings_view.dart` | ✅ done — withdrawal dialog executing `sendPaymentFromKeyPair` to main wallet |
 | 6.5 | `feat: savings chart with fl_chart` | `savings_view.dart` + `pubspec.yaml` | Add `fl_chart`; replace empty `SizedBox` placeholder with a line/area chart of savings balance over time |
 | 6.6 | `feat: funding rule — auto-save X% after each outgoing payment` | new `funding_rule_service.dart` | Intercept `sendPayment` result; compute percentage; auto-transfer to savings wallet |
 
