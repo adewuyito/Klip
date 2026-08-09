@@ -72,6 +72,25 @@ class StellarService {
     return _sdk.submitTransaction(tx);
   }
 
+  /// Send [amount] XLM from a specified [senderKeyPair] to [destinationId].
+  Future<SubmitTransactionResponse> sendPaymentFromKeyPair({
+    required KeyPair senderKeyPair,
+    required String destinationId,
+    required String amount,
+    String? memo,
+  }) async {
+    final sender = await getAccount(senderKeyPair.accountId);
+    final builder = TransactionBuilder(sender)
+      ..addOperation(
+        PaymentOperationBuilder(destinationId, Asset.NATIVE, amount).build(),
+      );
+
+    if (memo != null) builder.addMemo(Memo.text(memo));
+
+    final tx = builder.build()..sign(senderKeyPair, _network);
+    return _sdk.submitTransaction(tx);
+  }
+
   /// Fetch payment history operations for [accountId] with optional cursor.
   Future<Page<OperationResponse>> getPayments({
     required String accountId,

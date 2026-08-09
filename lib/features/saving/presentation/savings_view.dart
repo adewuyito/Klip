@@ -78,12 +78,12 @@ class SavingsView extends ConsumerWidget {
 
                     SizedBox(height: 10.h),
 
-                    // ~ Saving Witdrawal button
+                    // ~ Saving Withdrawal button
                     SizedBox(
                       width: 275.w,
                       child: LiquidGlassButton(
                         width: 257.w,
-                        onTap: () {},
+                        onTap: () => _showWithdrawDialog(context, ref),
                         child: Row(
                           spacing: 10,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -172,5 +172,69 @@ class SavingsView extends ConsumerWidget {
             ],
           )
         : Column(children: []);
+  }
+
+  void _showWithdrawDialog(BuildContext context, WidgetRef ref) {
+    final amountController = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF1C2541),
+          title: Text("Withdraw to Main Wallet", style: AppTextStyle.b16),
+          content: TextField(
+            controller: amountController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            style: AppTextStyle.r16.copyWith(color: Colors.white),
+            decoration: InputDecoration(
+              hintText: "Enter XLM amount",
+              hintStyle: AppTextStyle.r14.copyWith(color: Colors.white54),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () async {
+                final amountStr = amountController.text.trim();
+                if (amountStr.isEmpty) return;
+
+                Navigator.pop(ctx);
+                try {
+                  final savingsKeypair = await ref.read(savingsKeypairProvider.future);
+                  final mainKeypair = await ref.read(walletKeypairProvider.future);
+                  final service = ref.read(stellarServiceProvider);
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Processing withdrawal...')),
+                  );
+
+                  await service.sendPaymentFromKeyPair(
+                    senderKeyPair: savingsKeypair,
+                    destinationId: mainKeypair.accountId,
+                    amount: amountStr,
+                    memo: 'Savings Withdrawal',
+                  );
+
+                  ref.invalidate(savingsXlmBalanceProvider);
+                  ref.invalidate(xlmBalanceProvider);
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Successfully withdrew $amountStr XLM to Main Wallet')),
+                  );
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Withdrawal failed: ${e.toString()}')),
+                  );
+                }
+              },
+              child: const Text("Withdraw"),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
