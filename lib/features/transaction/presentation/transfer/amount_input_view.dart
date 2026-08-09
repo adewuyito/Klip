@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:klip/core/routes/app_router.dart';
+import 'package:klip/core/services/funding_rule_service.dart';
 import 'package:klip/core/stellar/stellar_provider.dart';
 import 'package:klip/features/transaction/presentation/transfer/success_transaction_view.dart';
 import 'package:klip/gen/assets.gen.dart';
@@ -59,6 +60,12 @@ class AmountInputView extends HookConsumerWidget {
         );
 
         ref.invalidate(xlmBalanceProvider);
+
+        final fundingRuleService = ref.read(fundingRuleServiceProvider);
+        await fundingRuleService.processAutoSave(
+          paymentAmount: inputStr,
+          stellarService: service,
+        );
 
         final receipt = TransactionReceipt(
           amount: '$inputStr ${selectedAsset.value}',

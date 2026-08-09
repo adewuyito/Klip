@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:klip/core/routes/app_router.dart';
 import 'package:klip/core/services/auth_service.dart';
+import 'package:klip/core/services/funding_rule_service.dart';
 import 'package:klip/core/services/onboarding_service.dart';
 import 'package:klip/gen/colors.gen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,6 +17,7 @@ void main() async {
       overrides: [
         // Inject the real SharedPreferences instance before any provider reads it.
         sharedPreferencesProvider.overrideWithValue(prefs),
+        fundingRuleServiceProvider.overrideWithValue(FundingRuleService(prefs)),
       ],
       child: const MyApp(),
     ),
