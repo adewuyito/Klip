@@ -72,7 +72,7 @@ lib/
 
 1. **Clone the Repository**
    ```bash
-   git clone git@github.com:Klip-Stellar-Que-Base-Technologies/Klip_Stellar.git
+   git clone git@github.com:Klip-Stellar-Tech/Klip_Stellar.git
    cd Klip_Stellar
    ```
 
